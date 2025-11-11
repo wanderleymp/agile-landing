@@ -16,22 +16,22 @@ export default function SegmentosSection() {
       icon: Pizza,
       title: "Pizzarias",
       description: "Gestão completa de delivery, controle de ingredientes e integração total do pedido ao motoboy.",
-      link: "#",
-      active: false
+      link: "/pizzaria",
+      active: true
     },
     {
       icon: Beer,
       title: "Bares e Alto Movimento",
       description: "Comandas digitais rápidas, controle de estoque de bebidas em tempo real e fechamento de caixa sem furos.",
-      link: "#",
-      active: false
+      link: "/bar",
+      active: true
     },
     {
       icon: ShoppingCart,
       title: "Pastelarias e Espetinhos",
       description: "Da pequena barraca à rede. O sistema que cresce com você com gestão simples e controle total.",
-      link: "#",
-      active: false
+      link: "/pastelaria",
+      active: true
     }
   ]
 
