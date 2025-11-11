@@ -1,10 +1,7 @@
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
-import { HeroSegmento, ControleSegmento, CTAFinalSegmento } from '@/templates/SegmentoTemplate'
-import ImplantacaoSection from '@/components/ImplantacaoSection'
-import ProvaSocialSection from '@/components/ProvaSocialSection'
-import { Calculator, Tablet, ShoppingBag } from 'lucide-react'
+import { HeroSegmento, ControleSegmento, CTAFinalSegmento, ImplantacaoSection, ProvaSocialSection } from '@/templates/SegmentoTemplate'
 
 export default function BarPage() {
   const heroProps = {
@@ -16,19 +13,19 @@ export default function BarPage() {
   const controleProps = {
     features: [
       {
-        icon: Calculator,
+        icon: "Calculator",
         title: "Controle exato de cada comanda",
         description: "Saiba o valor real de cada mesa e cliente. O Colibri integra consumo, gorjeta e divisão de conta automaticamente.",
         image: "/images/bar/comanda-bar.jpg"
       },
       {
-        icon: Tablet,
+        icon: "Tablet",
         title: "PDV que aguenta o 'rush' do happy hour",
         description: "Sistema rápido que não trava na hora do rush. Tablet, celular ou computador enviam o pedido direto para a cozinha.",
         image: "/images/bar/pdv-bar.jpg"
       },
       {
-        icon: ShoppingBag,
+        icon: "ShoppingBag",
         title: "Integração total com iFood, Uber Eats e Delivery Próprio",
         description: "Receba pedidos de todos os canais direto no caixa, sem redigitação. O pedido já entra na fila da cozinha e no controle de estoque.",
         image: "/images/bar/delivery-bar.jpg"

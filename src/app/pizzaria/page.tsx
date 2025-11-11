@@ -1,10 +1,7 @@
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
-import { HeroSegmento, ControleSegmento, CTAFinalSegmento } from '@/templates/SegmentoTemplate'
-import ImplantacaoSection from '@/components/ImplantacaoSection'
-import ProvaSocialSection from '@/components/ProvaSocialSection'
-import { Calculator, Tablet, ShoppingBag } from 'lucide-react'
+import { HeroSegmento, ControleSegmento, CTAFinalSegmento, ImplantacaoSection, ProvaSocialSection } from '@/templates/SegmentoTemplate'
 
 export default function PizzariaPage() {
   const heroProps = {
@@ -16,19 +13,19 @@ export default function PizzariaPage() {
   const controleProps = {
     features: [
       {
-        icon: Calculator,
+        icon: "Calculator",
         title: "Saiba o custo exato da sua 'Pizza Margherita'",
         description: "Controle o custo de cada ingrediente (200g de massa, 100g de mussarela, 50g de tomate). O Colibri dá baixa automática no estoque a cada venda, baseado na sua ficha técnica.",
         image: "/images/pizzaria/ficha-tecnica-pizzaria.jpg"
       },
       {
-        icon: Tablet,
+        icon: "Tablet",
         title: "Comanda que não trava na hora do 'rush'",
         description: "Um PDV rápido (tablet, celular ou computador) que envia o pedido direto para a cozinha (KDS). Menos erros, clientes mais felizes.",
         image: "/images/pizzaria/pdv-pizzaria.jpg"
       },
       {
-        icon: ShoppingBag,
+        icon: "ShoppingBag",
         title: "Integração total com iFood e Delivery Próprio",
         description: "Receba pedidos do iFood ou do seu app próprio direto no caixa, sem redigitação. O pedido já entra na fila da cozinha e no controle de estoque.",
         image: "/images/pizzaria/delivery-pizzaria.jpg"

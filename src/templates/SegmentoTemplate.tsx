@@ -4,7 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import { useState } from 'react'
-import { ArrowRight, MessageCircle, Calendar, Wrench, Headphones } from 'lucide-react'
+import { ArrowRight, MessageCircle, Calendar, Wrench, Headphones, Calculator, Tablet, ShoppingBag } from 'lucide-react'
 import * as analytics from '@/lib/analytics'
 import Image from 'next/image'
 
@@ -85,12 +85,22 @@ export function ControleSegmento({
   features 
 }: { 
   features: Array<{
-    icon: React.ComponentType<{className?: string}>;
+    icon: string;
     title: string;
     description: string;
     image: string;
   }>
 }) {
+  // Mapeia strings para componentes de ícones
+  const iconMap: Record<string, React.ComponentType<{className?: string}>> = {
+    'Calculator': () => <Calculator className="w-8 h-8 text-white" />,
+    'Tablet': () => <Tablet className="w-8 h-8 text-white" />,
+    'ShoppingBag': () => <ShoppingBag className="w-8 h-8 text-white" />,
+    'Calendar': () => <Calendar className="w-10 h-10 text-white" />,
+    'Wrench': () => <Wrench className="w-10 h-10 text-white" />,
+    'Headphones': () => <Headphones className="w-10 h-10 text-white" />,
+  }
+
   return (
     <section className="py-20 bg-white">
       <div className="section-container">
@@ -101,37 +111,40 @@ export function ControleSegmento({
         </div>
 
         <div className="space-y-16">
-          {features.map((feature, index) => (
-            <div 
-              key={index} 
-              className={`flex flex-col ${
-                index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-              } items-center gap-8`}
-            >
-              <div className="md:w-1/2">
-                <div className="bg-cinza-claro rounded-xl p-6 shadow-lg">
-                  <Image
-                    src={feature.image}
-                    alt={feature.title}
-                    width={500}
-                    height={300}
-                    className="w-full h-auto rounded-lg"
-                  />
+          {features.map((feature, index) => {
+            const IconComponent = iconMap[feature.icon] || iconMap['Calculator'];
+            return (
+              <div 
+                key={index} 
+                className={`flex flex-col ${
+                  index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+                } items-center gap-8`}
+              >
+                <div className="md:w-1/2">
+                  <div className="bg-cinza-claro rounded-xl p-6 shadow-lg">
+                    <Image
+                      src={feature.image}
+                      alt={feature.title}
+                      width={500}
+                      height={300}
+                      className="w-full h-auto rounded-lg"
+                    />
+                  </div>
+                </div>
+                <div className="md:w-1/2">
+                  <div className="w-16 h-16 bg-azul-confianca rounded-xl flex items-center justify-center mb-6">
+                    <IconComponent />
+                  </div>
+                  <h3 className="font-poppins font-bold text-2xl text-cinza-escuro mb-4">
+                    {feature.title}
+                  </h3>
+                  <p className="text-cinza-medio text-lg">
+                    {feature.description}
+                  </p>
                 </div>
               </div>
-              <div className="md:w-1/2">
-                <div className="w-16 h-16 bg-azul-confianca rounded-xl flex items-center justify-center mb-6">
-                  <feature.icon className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="font-poppins font-bold text-2xl text-cinza-escuro mb-4">
-                  {feature.title}
-                </h3>
-                <p className="text-cinza-medio text-lg">
-                  {feature.description}
-                </p>
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
@@ -188,24 +201,30 @@ export function CTAFinalSegmento({
 }
 
 // Componentes reutilizáveis
-function ImplantacaoSection() {
+export function ImplantacaoSection() {
   const steps = [
     {
-      icon: Calendar,
+      icon: 'Calendar',
       title: "Agende sua Demo",
       description: "Analisamos seu negócio e mostramos a solução exata."
     },
     {
-      icon: Wrench,
+      icon: 'Wrench',
       title: "Implantação e Treinamento",
       description: "Nossa equipe (com 25 anos de experiência) instala e treina todo o seu time."
     },
     {
-      icon: Headphones,
+      icon: 'Headphones',
       title: "Suporte Local (RO/AC)",
       description: "Você nunca fica na mão. Tenha suporte rápido e local quando precisar."
     }
   ]
+
+  const iconMap: Record<string, React.ComponentType<{className?: string}>> = {
+    'Calendar': Calendar,
+    'Wrench': Wrench,
+    'Headphones': Headphones,
+  }
 
   return (
     <section className="py-20 bg-cinza-claro">
@@ -220,29 +239,32 @@ function ImplantacaoSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {steps.map((step, index) => (
-            <div 
-              key={index} 
-              className="bg-white rounded-xl p-8 shadow-lg card-hover text-center"
-            >
-              <div className="w-20 h-20 bg-azul-confianca rounded-full flex items-center justify-center mx-auto mb-6">
-                <step.icon className="w-10 h-10 text-white" />
+          {steps.map((step, index) => {
+            const IconComponent = iconMap[step.icon] || Calendar;
+            return (
+              <div 
+                key={index} 
+                className="bg-white rounded-xl p-8 shadow-lg card-hover text-center"
+              >
+                <div className="w-20 h-20 bg-azul-confianca rounded-full flex items-center justify-center mx-auto mb-6">
+                  <IconComponent className="w-10 h-10 text-white" />
+                </div>
+                <h3 className="font-poppins font-bold text-xl text-cinza-escuro mb-4">
+                  {step.title}
+                </h3>
+                <p className="text-cinza-medio">
+                  {step.description}
+                </p>
               </div>
-              <h3 className="font-poppins font-bold text-xl text-cinza-escuro mb-4">
-                {step.title}
-              </h3>
-              <p className="text-cinza-medio">
-                {step.description}
-              </p>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
   )
 }
 
-function ProvaSocialSection() {
+export function ProvaSocialSection() {
   return (
     <section className="py-20 bg-gradient-to-r from-azul-confianca to-verde-sucesso">
       <div className="section-container">

@@ -1,10 +1,7 @@
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
-import { HeroSegmento, ControleSegmento, CTAFinalSegmento } from '@/templates/SegmentoTemplate'
-import ImplantacaoSection from '@/components/ImplantacaoSection'
-import ProvaSocialSection from '@/components/ProvaSocialSection'
-import { Calculator, Tablet, ShoppingBag } from 'lucide-react'
+import { HeroSegmento, ControleSegmento, CTAFinalSegmento, ImplantacaoSection, ProvaSocialSection } from '@/templates/SegmentoTemplate'
 
 export default function PastelariaPage() {
   const heroProps = {
@@ -16,19 +13,19 @@ export default function PastelariaPage() {
   const controleProps = {
     features: [
       {
-        icon: Calculator,
+        icon: "Calculator",
         title: "Produção exata com controle de validade",
         description: "Saiba exatamente quanto produzir de cada sabor. O Colibri controla a validade de cada ingrediente e sugere a produção ideal.",
         image: "/images/pastelaria/producao-pastelaria.jpg"
       },
       {
-        icon: Tablet,
+        icon: "Tablet",
         title: "Comanda rápida que não trava no horário de pico",
         description: "Sistema ágil para atendimento rápido. Tablet, celular ou computador enviam o pedido direto para a produção.",
         image: "/images/pastelaria/pdv-pastelaria.jpg"
       },
       {
-        icon: ShoppingBag,
+        icon: "ShoppingBag",
         title: "Integração total com delivery próprio e iFood",
         description: "Receba pedidos do seu app ou do iFood direto no caixa, sem redigitação. Controle de estoque automático.",
         image: "/images/pastelaria/delivery-pastelaria.jpg"
